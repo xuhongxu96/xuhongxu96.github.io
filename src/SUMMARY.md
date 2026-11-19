@@ -14,7 +14,7 @@
 
 # Projects
 
-- [InstCombine Debugger](projects/instcombine-debugger.md)
+- [LLVM Observatory](projects/llvm-observatory.md)
 - [MetaphIR Matcher](projects/metaphir.md)
 
 ---

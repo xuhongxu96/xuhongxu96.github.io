@@ -2,6 +2,8 @@
 
 ## Papers
 
+- `arXiv'26` [MetaphIR: Corpus-Scale Applicability Analysis for LLVM Peephole Optimizations](https://arxiv.org/abs/2611.23555) (under review) <br>
+  **Hongxu Xu**, Xintong Zhou, Chunhao Liao, Chengnian Sun
 - `arXiv'26` [Can Coding Agents Implement Missed Compiler Optimizations? Evaluating LLM Agents on LLVM Peephole Optimizations](https://arxiv.org/abs/2607.02684) (under review) <br>
   **Hongxu Xu**, Chunhao Liao, Xintong Zhou, Chengnian Sun
 - `ISSTA'26` [Automated Dependency Optimization for Artifact-Based Build Systems](https://dl.acm.org/doi/10.1145/3832191) <br>

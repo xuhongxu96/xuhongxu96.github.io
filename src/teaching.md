@@ -18,9 +18,9 @@
 ### Undergraduate Research Mentorship (UR2PhD), Fall 2026
 
 Early Undergraduate Research Experience Program (EREP / UR2PhD), University of Waterloo
-<!--
-- **A Compiler Optimization Observatory—Instrumenting LLVM at Scale:** mentoring Fiona Cai, Sami Hassan, Kaibo Ma, and Tyler Zeng in instrumenting LLVM's `InstCombine` pass to capture and analyze optimization traces at scale.
-- **An Agentic Harness for Implementing Missed Compiler Optimizations:** mentoring Jinay Desai, Rohan Mandhotra, Yulchan Shin, and Aarnav Thite in building an agentic harness for LLM agents to implement missed compiler optimizations. -->
+
+- **A Compiler Optimization Observatory—Instrumenting LLVM at Scale:** mentoring four students in instrumenting LLVM's `InstCombine` pass to capture and analyze optimization traces at scale.
+- **An Agentic Harness for Implementing Missed Compiler Optimizations:** mentoring four students in building an agentic harness for LLM agents to implement missed compiler optimizations.
 
 ### Industry Mentorship, 2020–2025
 

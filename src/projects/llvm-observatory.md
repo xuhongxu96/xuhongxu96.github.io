@@ -6,38 +6,42 @@
 
 ![LLVM Observatory](llvm-observatory/llvm-observatory.png)
 
-[LLVM's InstCombine](https://llvm.org/doxygen/classllvm_1_1InstCombiner.html) is the workhorse peephole pass: it rewrites IR thousands of times per compile, but when one of those rewrites surprises you,
-finding out which rule fired, why, and on what value usually means a local LLVM build, printf debugging, and a lot of patience.
+[LLVM's InstCombine](https://llvm.org/doxygen/classllvm_1_1InstCombiner.html) is the workhorse peephole pass.
+It rewrites IR thousands of times per compile.
+When one of those rewrites surprises you, finding out which rule fired, why, and on what value usually means a local LLVM build, printf debugging, and a lot of patience.
 
 > Recommended Reading:
 > - [How to Contribute to LLVM --- Nikita Popov](https://developers.redhat.com/articles/2022/12/20/how-contribute-llvm)
 > - [How a Single Iteration of InstCombine Improves LLVM Compile Time --- Nikita Popov](https://developers.redhat.com/articles/2023/12/07/how-single-iteration-instcombine-improves-llvm-compile-time)
 
-LLVM Observatory is a browser-based inspector for LLVM's InstCombine and AggressiveInstCombine passes that skips all of that.
+LLVM Observatory is a browser-based inspector for LLVM's InstCombine and AggressiveInstCombine passes.
+It skips all of that.
 
 Paste IR, hit **Run**, and see what the passes did to it ---
 value by value, visit by visit, iteration by iteration.
 
 ## What you get
 
-- **Values and replacements** --- every value the passes create or produce, and every replacement they make (`replaceAllUsesWith`), each with the stack that led to it.
-- **Pattern matches** --- each `match(V, P)` call, whether it matched, and the inner values extracted from the pattern, shown as a tree that names the matchers as the source writes them.
-- **Conditions (MC/DC)** --- whether each boolean sub-expression of a conditional in the pass evaluated to true or false, drawn as badges over the source.
-- **Optimized IR** --- the module after any one iteration; the final IR by default.
+- **Values and replacements** --- every value the passes make, and every replacement they apply, each with the call stack that led to it.
+- **Pattern matches** --- each pattern check the pass runs, and whether it matched. The source view underlines the checks that ran. Hover one to see what it matched.
+- **Conditions** --- whether each branch in the pass went true or false, shown as badges over the source. Widen the view from one **visit** to a whole **iteration** or the **whole run**.
+- **Optimized IR** --- the code after any iteration; the final result by default.
 
-The trace has a structured view with filters and pointer links between values and replacements, and a JSON view that matches `--json` on the command line.
-Clicking a rule or a stack frame opens its source with the conditions of that iteration, and Ctrl/⌘+click on a call jumps to its definition.
+The trace comes in three views: a **structured** view with filters and links between values and replacements, a **json** view, and a raw **events** view.
+Click a rule or a stack frame to open its source, with the conditions of that visit.
+Ctrl/⌘+click a call to jump to where it's defined.
+The **coverage** button lists the sources a visit or iteration touched.
 
 ## Why it's useful
 
-- **No build.** It's *WebAssembly*. <br>
-    LLVM is compiled with Emscripten and the whole pipeline runs in the page; there is no backend and nothing to install.
+- **No build.** <br>
+    It all runs in the browser. There is no backend and nothing to install.
 - **Real stacks, real sources.** <br>
-    The hooks are small patches to LLVM's sources that keep line numbers unchanged. Stacks are symbolized with the DWARF of the observed sources, so you see the rule that fired, not just the leaf `IRBuilder` helper.
+    You see the actual rule that fired and the source it lives in, not just some leaf helper.
 - **Pick your LLVM.** <br>
-    The web app observes the latest LLVM main. The command line tool and the build scripts can observe any LLVM release from 8 on.
+    The web app runs one LLVM build, and shows which one. The command line tool can observe any release from LLVM 8 on.
 - **Shareable.** <br>
-    **Share** copies a link that holds the IR, so a reproducer can go straight into a bug report.
+    **Share** copies a link that holds your IR, so a reproducer can go straight into a bug report.
 
 ## Who it's for
 
@@ -86,5 +90,5 @@ define range(i32 0, 7) i32 @src(i32 %0) local_unnamed_addr #0 {
 
 <https://github.com/xuhongxu96/llvm-observatory>
 
-It's built from a small patcher, a runtime and a driver that compile into one wasm module, plus a Node command line (`observe.ts`) for running the same observation outside the browser.
-Welcome contributions!
+There's also a command line tool for running the same observation outside the browser.
+Contributions welcome!

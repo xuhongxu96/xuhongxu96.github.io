@@ -39,5 +39,4 @@ If you'd like to hear more about my thoughts and life, consider following me on:
 ## Misc.
 
 - Chinese Name: 许宏旭
-  - Literally means "宏: Great 旭: Rising Sun"
   - Pronunciation: `Hong-shioo` (IPA: `[xʊŋ ɕy]`)

@@ -1,6 +1,6 @@
 # LLVM Observatory
 
-<https://xuhongxu.com/llvm-observatory>
+<https://arco-compilers.github.io/llvm-observatory>
 
 ## Observe What InstCombine Does and Why --- In Your Browser
 
@@ -54,7 +54,7 @@ The **coverage** button lists the sources a visit or iteration touched.
 > [!TIP]
 > Try a tiny IR snippet first (a couple of adds with a 0 operand will do), switch to the structured view, and watch the rules fire.
 
-[Example 1](https://xuhongxu.com/llvm-observatory/?irz=AduqsFzBIU1juYJqhaZCNdeyxO5DCiBOjwHX4uUKqolctVwA)
+[Example 1](https://arco-compilers.github.io/llvm-observatory/?irz=AduqsFzBIU1juYJqhaZCNdeyxO5DCiBOjwHX4uUKqolctVwA)
 
 ```llvm
 define i32 @f(i32 %x) {
@@ -63,7 +63,7 @@ define i32 @f(i32 %x) {
 }
 ```
 
-[Example 2](https://xuhongxu.com/llvm-observatory/?irz=AQFWAKn_OyBubyByZXdyaXRlIGluIExMVk0gMjEgzCBlYXJsaWVyCrUgqSBAc3JjKKogJXgpIHsKpsqLyiCqIDSMJXgKpr2LvSCqICXKIHRvIKkKo6kgJb0KfQo)
+[Example 2](https://arco-compilers.github.io/llvm-observatory/?irz=AQFWAKn_OyBubyByZXdyaXRlIGluIExMVk0gMjEgzCBlYXJsaWVyCrUgqSBAc3JjKKogJXgpIHsKpsqLyiCqIDSMJXgKpr2LvSCqICXKIHRvIKkKo6kgJb0KfQo)
 
 ```llvm
 ; no rewrite in LLVM 21 and earlier
@@ -74,7 +74,7 @@ define i1 @src(i8 %x) {
 }
 ```
 
-[Example 3](https://xuhongxu.com/llvm-observatory/?irz=AVXMMUrEQBSH8X5O8QcJJE2YTQIWyrIHWFvbZUje6oPJG3mZZGXFRsvsAeyFzAm8gLWHshAClh_8-G4gAUon5UhgwX5_f4dqgx-QU8-k5gvq5IHyBHu5LpCwG7TNEzJbwIfW-cMo4nrqDq7rFFcWL2apZpaBNJKnniTitsEz0hZPgYcgb5l9t2ap5-FxPB49TdTGoCvKqst_v-aZNLBwZOf5TGqWZv5I2Hk_9eXfpFTqxpbK73JquK7y9VkX5jMha8yr-QU)
+[Example 3](https://arco-compilers.github.io/llvm-observatory/?irz=AVXMMUrEQBSH8X5O8QcJJE2YTQIWyrIHWFvbZUje6oPJG3mZZGXFRsvsAeyFzAm8gLWHshAClh_8-G4gAUon5UhgwX5_f4dqgx-QU8-k5gvq5IHyBHu5LpCwG7TNEzJbwIfW-cMo4nrqDq7rFFcWL2apZpaBNJKnniTitsEz0hZPgYcgb5l9t2ap5-FxPB49TdTGoCvKqst_v-aZNLBwZOf5TGqWZv5I2Hk_9eXfpFTqxpbK73JquK7y9VkX5jMha8yr-QU)
 
 ```llvm
 ; no rewrite in LLVM 21 and earlier
@@ -88,7 +88,7 @@ define range(i32 0, 7) i32 @src(i32 %0) local_unnamed_addr #0 {
 
 ## Open Source
 
-<https://github.com/xuhongxu96/llvm-observatory>
+<https://github.com/arco-compilers/llvm-observatory>
 
 There's also a command line tool for running the same observation outside the browser.
 Contributions welcome!
